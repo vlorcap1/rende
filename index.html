@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inteligencia Institucional | Chile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A1628;
+            --primary-blue: #1F4788;
+            --secondary-blue: #2E5C8A;
+            --accent-cyan: #4FB3D9;
+            --accent-amber: #F59E42;
+            --text-primary: #E8EDF2;
+            --text-secondary: #A0AEC0;
+            --bg-dark: #0D1B2A;
+            --bg-card: #15283F;
+            --border-color: #2D4A6A;
+        }
+
+        body {
+            font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(31, 71, 136, 0.03) 50px,
+                    rgba(31, 71, 136, 0.03) 51px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(31, 71, 136, 0.03) 50px,
+                    rgba(31, 71, 136, 0.03) 51px
+                );
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 60s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out 0.2s both;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInDown 1s ease-out 0.4s both;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.6s; }
+        .card:nth-child(2) { animation-delay: 0.8s; }
+        .card:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(79, 179, 217, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .card h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent-cyan);
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(79, 179, 217, 0.3);
+            background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+        }
+
+        .features-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            animation: fadeIn 1s ease-out 1.2s both;
+        }
+
+        .features-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--accent-cyan);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistema de Inteligencia Institucional</h1>
+        <div class="subtitle">ANÁLISIS DE GOBERNANZA PÚBLICA · CHILE</div>
+        <p class="description">
+            Plataforma analítica para medir, comparar y comprender patrones de gobernanza en instituciones 
+            públicas chilenas mediante modelos matemáticos avanzados y uso exclusivo de fuentes oficiales.
+        </p>
+    </header>
+
+    <div class="container">
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h2>Dashboard Avanzado</h2>
+                <p>Análisis matemático completo con estadística inferencial, detección de cambios de régimen y validación robusta.</p>
+                <ul class="card-features">
+                    <li>Filtro de Kalman con bandas de confianza</li>
+                    <li>Prueba CUSUM para detección de régimen</li>
+                    <li>Análisis de sensibilidad global (Sobol)</li>
+                    <li>Matriz de correlaciones de Pearson</li>
+                    <li>Distribución empírica con KDE</li>
+                </ul>
+                <a href="dashboard-avanzado.html" class="btn">Ver Dashboard →</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🎯</span>
+                <h2>Programa vs Realidad</h2>
+                <p>Análisis integral de cumplimiento de programa de gobierno y eficiencia en uso de recursos públicos.</p>
+                <ul class="card-features">
+                    <li>Índice de Cumplimiento (CP = 78.4%)</li>
+                    <li>Eficiencia de Recursos (ER = 82.3%)</li>
+                    <li>Índice Integrado (II = 0.783)</li>
+                    <li>8 ejes de compromisos rastreados</li>
+                    <li>Benchmark nacional comparativo</li>
+                </ul>
+                <a href="dashboard-completo.html" class="btn">Ver Análisis →</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">📚</span>
+                <h2>Guía de Índices</h2>
+                <p>Documentación técnica completa con explicación detallada de cada índice matemático del sistema.</p>
+                <ul class="card-features">
+                    <li>6 índices explicados paso a paso</li>
+                    <li>Ejemplos prácticos con datos reales</li>
+                    <li>Interpretación de rangos y valores</li>
+                    <li>Limitaciones metodológicas</li>
+                    <li>Casos de uso y recomendaciones</li>
+                </ul>
+                <a href="guia-indices.html" class="btn">Leer Guía →</a>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>Características del Sistema</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Rigor Científico</h3>
+                    <p>Fundamentación en sistemas complejos, economía política y series temporales</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📂</div>
+                    <h3>Fuentes Oficiales</h3>
+                    <p>Uso exclusivo de datos públicos verificables del Estado de Chile</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Visualización Avanzada</h3>
+                    <p>Dashboards interactivos con Chart.js y diseño profesional</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Normalización Territorial</h3>
+                    <p>Comparaciones válidas ajustadas por contexto estructural</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Trazabilidad Completa</h3>
+                    <p>Desde datos primarios hasta indicadores sintéticos</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📈</div>
+                    <h3>Análisis Temporal</h3>
+                    <p>Detección de tendencias, ciclos y cambios de régimen</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>Índices Principales</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.5rem;">EIL</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Estado Institucional Latente</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Síntesis de gobernanza</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.5rem;">G</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Gobernanza Deliberativa</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Densidad deliberativa</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.5rem;">C</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Centralización</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Concentración ejecutiva</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.5rem;">D</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Dinámica Decisional</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Velocidad y volatilidad</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.5rem;">I</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Implementación</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Capacidad ejecutiva</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: #9333EA; font-weight: 700; margin-bottom: 0.5rem;">CP</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Cumplimiento Programa</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Promesas vs realidad</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: #10B981; font-weight: 700; margin-bottom: 0.5rem;">ER</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Eficiencia Recursos</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Output/presupuesto</div>
+                </div>
+                <div style="text-align: center; padding: 1.5rem; background: rgba(15, 35, 60, 0.5); border-radius: 12px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-amber); font-weight: 700; margin-bottom: 0.5rem;">II</div>
+                    <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">Índice Integrado</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Síntesis multidimensional</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Sistema de Inteligencia Institucional</strong> | Versión 2.0 | Enero 2026</p>
+        <p style="margin-top: 0.5rem;">
+            Análisis de gobernanza pública basado en evidencia cuantificable • 
+            <a href="https://github.com/TU_USUARIO/sistema-inteligencia-institucional" target="_blank">GitHub</a>
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #6B7280;">
+            Datos simulados con propósitos ilustrativos • Sin fines normativos ni fiscalizadores
+        </p>
+    </footer>
+</body>
+</html> 
